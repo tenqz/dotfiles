@@ -34,9 +34,9 @@ if command -v zoxide >/dev/null; then
 fi
 
 if command -v oh-my-posh >/dev/null; then
-    _dotfiles_theme="$(dirname -- "${BASH_SOURCE[0]}")/themes/agnoster.omp.json"
+    _dotfiles_theme="$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")/themes/agnoster.omp.json"
     if [[ -r $_dotfiles_theme ]]; then
-        eval "$(oh-my-posh init bash --config "$(realpath -- "$_dotfiles_theme")")"
+        eval "$(oh-my-posh init bash --config "$_dotfiles_theme")"
     fi
     unset _dotfiles_theme
 fi
